@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/解决方案项/">
+    <File Path="Gemini-Web-Protocol.md" />
+    <File Path="summary.md" />
+  </Folder>
+  <Project Path="gemini_web222api/gemini_web222api.csproj" />
+  <Project Path="web_ui/web_ui.csproj" />
+</Solution>

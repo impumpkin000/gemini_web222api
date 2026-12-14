@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>gemini_webp222api</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="panel">
+      <h1 data-i18n="title">Gemini Cookie Sender</h1>
+      <label for="target" data-i18n="destination">Destination</label>
+      <input
+        id="target"
+        type="url"
+        value="http://localhost:5078/cookies"
+        placeholder="http://localhost:5078/cookies"
+        autocomplete="url"
+        spellcheck="false"
+      >
+      <button id="send" type="button" data-i18n="startSync">Start Sync</button>
+      <p id="status" role="status" aria-live="polite"></p>
+      <pre id="json-output" aria-label="Sent JSON" data-i18n-aria="jsonOutput"></pre>
+    </main>
+    <script src="payload.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

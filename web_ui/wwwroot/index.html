@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="pageTitle">Gemini Web API · 系统管理</title>
+  <link rel="stylesheet" href="/styles.css?v=8">
+  <script src="/app.js?v=9" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">GEMINI WEB API</p>
+        <div class="page-title">
+          <h1 data-i18n="pageHeading">系统管理</h1>
+          <span id="heartbeat-status" class="status-pill" data-i18n="heartbeatChecking" role="status" aria-live="polite">检测中…</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <label class="visually-hidden" for="language-select" data-i18n="languageLabel">语言</label>
+        <select id="language-select" class="language-select" aria-label="语言" data-i18n-aria-label="languageLabel">
+          <option value="zh">中文</option>
+          <option value="en">English</option>
+        </select>
+        <div class="guide-actions">
+          <details class="usage-guide">
+            <summary data-i18n="guideTitle">使用说明</summary>
+          <div class="usage-content">
+            <section data-i18n-html="guideStartup">
+              <h2>启动与端口</h2>
+              <p>Web UI 默认监听 <code>http://localhost:5078</code>。可通过命令行参数指定端口：</p>
+              <pre><code>web_ui.exe --urls http://localhost:6080</code></pre>
+            </section>
+            <section data-i18n-html="guideAccounts">
+                <h2>账号与代理</h2>
+                <p>每次粘贴一份完整 Gemini 网页端 Cookie 并加密保存为一个账号组；同一组可包含多个已登录的 Google 账号。使用插件传递时，账号组名取插件发送数据中 <code>accounts[0]</code> 的账号。服务每 30 分钟检查登录会话；只有页面包含非空会话令牌时才会标记刷新成功，确认失效时会自动删除账号组，网络或服务异常不会删除账号组。</p>
+                <h3>使用插件快捷传递 Cookie</h3>
+                <ol class="cookie-steps">
+                    <li>点击下方“安装插件”下载 ZIP 并解压。</li>
+                    <li>在 Chrome 地址栏打开 <code>chrome://extensions/</code>，开启右上角的“开发者模式”。</li>
+                    <li>点击“加载已解压的扩展程序”，选择解压后的 <code>chrome-ext</code> 文件夹。或者直接把 <code>chrome-ext</code> 文件夹拖拽进去。</li>
+                    <li>在 Chrome 中打开并登录 <code>https://gemini.google.com/</code>，确认当前登录的账户。</li>
+                    <li>点击插件按钮打开弹窗，确认目标地址，然后点击“发送”。</li>
+                </ol>
+                <h3>从 Chrome 复制 Gemini Cookie</h3>
+                <ol class="cookie-steps">
+                    <li>在 Chrome 中打开并登录 <code>https://gemini.google.com/</code>，确认当前登录的账户。</li>
+                    <li>按 <kbd>F12</kbd> 或右键页面选择“检查”，打开 Chrome 开发者工具。</li>
+                    <li>切换到 <strong>网络（Network）</strong> 标签页，并勾选“保留日志（Preserve log）”。</li>
+                    <li>在开发者工具的筛选框中输入 <code>gemini.google.com</code> 或选择筛选类型 <code>Doc</code>，然后刷新 Gemini 页面。</li>
+                    <li>在请求列表中选择第一个访问 <code>gemini.google.com</code> 的文档请求，通常以域名本身或首页路径开头。</li>
+                    <li>切换到右侧的 <strong>标头（Headers）</strong>，展开 <strong>请求标头（Request Headers）</strong>；如果看不到标头，勾选“显示源标头（View source）”。</li>
+                    <li>找到名为 <code>Cookie</code> 的请求标头行，右键选择“复制值”。</li>
+                    <li>在本页面的“Cookie”输入框中粘贴完整的 Cookie 值并保存；重复 Cookie 不会重复添加。</li>
+                    <li>完成后立即关闭 Chrome 中这个账户的 Gemini 页面并不要再打开。</li>
+                </ol>
+                <p class="usage-warning"><strong>安全提示：</strong>Cookie 等同于登录凭据，可被他人用于访问你的 Gemini 账号。请勿截图、转发或发布完整 Cookie；不再使用时可在 Google 账户中退出 Gemini 登录以使 Cookie 失效。</p>
+                <p>如需通过代理访问 Gemini，可在“网络代理”中启用 HTTP 或 HTTPS 代理，并保存代理地址。</p>
+            </section>
+            <section data-i18n-html="guideChat">
+              <h2>聊天 API</h2>
+              <p>兼容 OpenAI 格式：向 <code>POST /v1/chat/completions</code> 发送 <code>model</code>、<code>messages</code> 和可选的 <code>stream</code> 参数。</p>
+              <pre><code>{
+  "model": "gemini-auto",
+  "messages": [{ "role": "user", "content": "你好" }],
+  "stream": false
+}</code></pre>
+              <p>可通过 <code>GET /v1/models</code> 查看已知模型列表。</p>
+            </section>
+            <section data-i18n-html="guideMultimodal">
+              <h2>多模态与文件</h2>
+              <p><code>/v1/chat/completions</code> 支持 OpenAI 格式的 <code>image_url</code>、<code>input_image</code> 和 <code>input_file</code>。附件使用 base64 data URL，例如 <code>data:image/png;base64,...</code> 或 <code>data:text/plain;base64,...</code>。</p>
+              <p>单次请求中聊天文本、图片和文件合计请求体上限为 12 MiB；附件总量上限为 8 MiB。</p>
+              <pre><code>{
+  "role": "user",
+  "content": [
+    { "type": "text", "text": "分析这张图片" },
+    { "type": "image_url", "image_url": { "url": "data:image/png;base64,..." } }
+  ]
+}</code></pre>
+            </section>
+            <section data-i18n-html="guideFiles">
+              <h2>文件回复与调试</h2>
+              <p>需要模型返回文件时，在请求中传入 <code>response_format: { "type": "file", "filename": "answer.txt" }</code>；响应的 <code>files[0].data</code> 是 UTF-8 文件内容的 base64 编码。</p>
+              <p>调试日志会输出到运行服务的控制台。</p>
+            </section>
+          </div>
+          </details>
+          <a class="button button-primary extension-download" href="/chrome-ext.zip" download data-i18n="installExtension">安装插件</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="add-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="add-title" data-i18n="addAccount">添加账号组</h2>
+        </div>
+      </div>
+      <form id="account-form" class="account-form">
+        <label for="account-cookie">Cookie</label>
+        <textarea id="account-cookie" name="cookie" rows="4" maxlength="32768" placeholder="粘贴 Cookie 内容" data-i18n-placeholder="cookiePlaceholder" autocomplete="off" spellcheck="false" required></textarea>
+        <div class="form-footer">
+          <button type="submit" class="button button-primary" data-i18n="saveEncrypted">加密保存</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="accounts-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="accounts-title" data-i18n="savedAccounts">已保存账号组</h2>
+          <p id="account-count" data-i18n="loadingAccounts">正在加载账号组列表。</p>
+        </div>
+      </div>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div id="accounts" class="account-list">
+        <div class="empty-state" data-i18n="loadingAccountList">正在加载账号。</div>
+      </div>
+    </section>
+
+    <section class="panel model-catalog-panel" aria-labelledby="models-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="models-title" data-i18n="accountModels">账号模型映射</h2>
+          <p id="model-summary" data-i18n="loadingModels">正在加载模型目录。</p>
+        </div>
+      </div>
+      <div id="model-catalog" class="model-catalog">
+        <div class="empty-state" data-i18n="loadingModels">正在加载模型目录。</div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="proxy-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="proxy-title" data-i18n="networkProxy">网络代理</h2>
+        </div>
+      </div>
+      <form id="proxy-form" class="proxy-form">
+        <label class="switch-row" for="proxy-enabled">
+          <input id="proxy-enabled" name="enabled" type="checkbox">
+          <span data-i18n="enableProxy">启用代理</span>
+        </label>
+        <div class="proxy-grid">
+          <label for="proxy-address" data-i18n="proxyAddress">代理地址</label>
+          <input id="proxy-address" name="address" maxlength="2048" placeholder="例如：http://127.0.0.1:7890" data-i18n-placeholder="proxyPlaceholder" autocomplete="off">
+        </div>
+        <div class="form-footer">
+          <span id="proxy-status" class="hint" data-i18n="loadingProxy">正在加载代理配置。</span>
+          <button type="submit" class="button button-primary" data-i18n="saveProxy">保存代理</button>
+        </div>
+      </form>
+      <section class="proxy-test-box" aria-labelledby="proxy-test-title">
+        <div class="proxy-test-heading">
+          <h3 id="proxy-test-title" data-i18n="proxyTests">连接测试</h3>
+          <div class="debug-actions">
+            <button id="gemini-probe-button" type="button" class="button button-secondary" data-i18n="testGeminiSession">探测有效 Gemini 账号</button>
+            <button id="gemini-rpc-button" type="button" class="button button-secondary" data-i18n="sendRpcProbe">发送 RPC 探测</button>
+            <button id="model-list-button" type="button" class="button button-secondary" data-i18n="getModelList">获取模型列表</button>
+          </div>
+        </div>
+        <pre id="proxy-test-output" class="proxy-test-output" role="status" aria-live="polite" data-i18n="testOutputPlaceholder">测试结果将在这里显示。</pre>
+      </section>
+    </section>
+
+    <footer data-i18n="cookieWarning">Cookie 属于敏感凭据，请勿将本地服务暴露到不可信网络。</footer>
+  </main>
+</body>
+</html>

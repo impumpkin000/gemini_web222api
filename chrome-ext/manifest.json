@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "incognito": "split",
+  "name": "gemini_webp222api_ext",
+  "version": "1.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyDRqoWnYBVjDAsNvjEggyzWAj9XaAgBukQOFgavAL+Bio7u5BV2jZC47bbJ7HHs92Vob684s6br12dUJ/hIm5QaAvojKAsDoep8itdIaDO8qko9U4w8uyT+R/hP148M5AW9dHRh7mFeZ+lE539fNpjjcZ6vdwqTgiEN+HwFWW65bLEl/SsYLlD7TRNdTp7iYLoznznWWZd3P47a2QvytxQ3WjmOihMDUrPHjT4FW/NQsb4vDu+LNU41kgFGsmjZIxzXWOssfwCa4u8LGXMq7TT+x0WmcRQa/dIaNI9WnBPD4kAJSVwg3EwYZKaVFbkVx7ykBRu4imNZRbmhWmdWMgwIDAQAB",
+  "description": "gemini_webp222api_ext",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "declarativeContent",
+    "cookies",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "gemini_webp222api_ext",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
