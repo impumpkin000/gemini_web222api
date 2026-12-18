@@ -1,15 +1,15 @@
-Gemini Web 转接为 OpenAI API
+**Gemini Web to OpenAI API Proxy**
 
-特色
-- 单文件运行，无需安装、配置或 Docker
-- 支持文件输入
-- 支持图片生成
-- 支持多账号负载均衡
+**Features**
+- Single-file execution — no installation, configuration, or Docker required
+- Supports file inputs
+- Supports image generation
+- Supports multi-account load balancing
 
-注意事项
-- 内部 Cookie 刷新可能会失效，建议使用 Chrome 扩展维护并保持 Gemini 窗口运行
-- Gemini Web 默认启用搜索工具且无法关闭，响应较会比较慢
-- 基于旧版 Web 接口，可能排队数十秒至十几分钟
-- 建议无痕模式打开Gemini页面，登录所需账号, 启用 Chrome 扩展进行同步，Gemini窗口要一直保持打开
-- 右键 Chrome 扩展按钮-管理扩展程序-在无痕模式下启用
-- 建议仅在本地同步 Cookie，并妥善保管，勿上传或分享
+**Notes**
+- Internal cookie refreshes can fail; using a Chrome extension to maintain them and keeping the Gemini window open is recommended
+- Gemini Web enables search by default and cannot be disabled, which can make responses slower
+- Built on a legacy web endpoint, so requests may queue for tens of seconds up to over ten minutes
+- Recommended workflow: open Gemini in an Incognito window, sign in to the target account(s), enable the Chrome extension for syncing, and keep the Gemini window open at all times
+- To enable in Incognito: right-click the Chrome extension icon → **Manage extensions** → **Allow in incognito**
+- Sync cookies locally only, store them securely, and do not upload or share them
